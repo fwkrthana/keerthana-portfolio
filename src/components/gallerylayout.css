@@ -1,0 +1,143 @@
+/* =========================================================
+   GALLERY PAGE
+   Reuses the CSS variables and fonts already defined
+   globally in App.css (--red, --deep-red, --yellow,
+   --cream, --black, --white / Archivo Black / DM Mono /
+   Space Grotesk). Does not redefine or override them.
+========================================================= */
+
+.gallery-page {
+  min-height: 100vh;
+  background: var(--black);
+  color: var(--yellow);
+  padding: 0 0 100px;
+}
+
+.gallery-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px 42px;
+}
+
+.gallery-back {
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: var(--yellow);
+  position: relative;
+  transition: opacity 0.3s ease;
+}
+
+.gallery-back:hover {
+  opacity: 0.65;
+}
+
+.gallery-meta {
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+}
+
+.gallery-hero {
+  padding: 40px 7vw 60px;
+  border-bottom: 1px solid rgba(244, 223, 114, 0.2);
+}
+
+.gallery-number {
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  opacity: 0.7;
+}
+
+.gallery-hero h1 {
+  margin: 15px 0 0;
+  font-family: "Archivo Black", sans-serif;
+  font-size: clamp(50px, 9vw, 130px);
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+  color: var(--yellow);
+}
+
+.gallery-subtitle {
+  margin: 15px 0 0;
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+}
+
+.gallery-description {
+  margin: 20px 0 0;
+  max-width: 520px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--white);
+}
+
+.gallery-grid {
+  padding: 50px 7vw 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  background: rgba(244, 223, 114, 0.06);
+  border: 1px solid rgba(244, 223, 114, 0.15);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  aspect-ratio: 4 / 5;
+  transition: transform 0.5s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.05);
+}
+
+.gallery-empty {
+  grid-column: 1 / -1;
+  padding: 60px 0;
+  border: 1px dashed rgba(244, 223, 114, 0.35);
+  text-align: center;
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  line-height: 1.8;
+  color: rgba(244, 223, 114, 0.7);
+}
+
+@media (max-width: 900px) {
+  .gallery-topbar {
+    padding: 22px;
+  }
+
+  .gallery-hero {
+    padding: 30px 7vw 40px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 35px 7vw 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+}
