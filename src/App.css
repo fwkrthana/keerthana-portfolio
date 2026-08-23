@@ -1,0 +1,2530 @@
+@import url("https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@300;400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+
+/* =========================================================
+   ROOT
+========================================================= */
+
+:root {
+  --red: #d71920;
+  --deep-red: #a90008;
+  --yellow: #f4df72;
+  --cream: #f4e8b5;
+  --black: #111111;
+  --white: #f7f4e8;
+
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+}
+
+
+/* =========================================================
+   GLOBAL
+========================================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--white);
+  font-family: "Space Grotesk", sans-serif;
+  overflow-x: hidden;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  cursor: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site {
+  width: 100%;
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   CURSOR
+========================================================= */
+
+.cursor-dot {
+  position: fixed;
+  width: 7px;
+  height: 7px;
+  background: var(--yellow);
+  border-radius: 50%;
+
+  left: var(--mouse-x);
+  top: var(--mouse-y);
+
+  transform: translate(-50%, -50%);
+
+  z-index: 99999;
+  pointer-events: none;
+
+  mix-blend-mode: difference;
+}
+
+.cursor-ring {
+  position: fixed;
+
+  width: 36px;
+  height: 36px;
+
+  left: var(--mouse-x);
+  top: var(--mouse-y);
+
+  transform: translate(-50%, -50%);
+
+  border: 1px solid var(--yellow);
+  border-radius: 50%;
+
+  z-index: 99998;
+  pointer-events: none;
+
+  mix-blend-mode: difference;
+
+  transition:
+    width 0.25s ease,
+    height 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.cursor-crosshair {
+  position: fixed;
+
+  left: calc(var(--mouse-x) + 22px);
+  top: calc(var(--mouse-y) - 20px);
+
+  color: var(--yellow);
+
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+
+  pointer-events: none;
+  z-index: 99997;
+
+  opacity: 0.65;
+
+  mix-blend-mode: difference;
+}
+
+
+/* =========================================================
+   SCROLL SENSOR
+========================================================= */
+
+.scroll-sensor {
+  position: fixed;
+
+  right: 24px;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  z-index: 9990;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 10px;
+
+  pointer-events: none;
+
+  mix-blend-mode: difference;
+}
+
+.scroll-sensor-label,
+.scroll-percent {
+  font-family: "DM Mono", monospace;
+
+  font-size: 7px;
+  letter-spacing: 0.15em;
+
+  color: var(--yellow);
+
+  writing-mode: vertical-rl;
+}
+
+.scroll-track {
+  width: 1px;
+  height: 100px;
+
+  background: rgba(244, 223, 114, 0.25);
+
+  position: relative;
+}
+
+.scroll-fill {
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 2px;
+
+  background: var(--yellow);
+
+  transition: height 0.15s linear;
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero {
+  position: relative;
+
+  min-height: 100vh;
+
+  background:
+    radial-gradient(
+      circle at var(--mouse-x) var(--mouse-y),
+      rgba(244, 223, 114, 0.09),
+      transparent 22%
+    ),
+    var(--red);
+
+  color: var(--yellow);
+
+  overflow: hidden;
+}
+
+
+/* GRID */
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+
+  opacity: 0.13;
+
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.3) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.3) 1px,
+      transparent 1px
+    );
+
+  background-size: 55px 55px;
+
+  pointer-events: none;
+}
+
+
+/* MOVING LIGHT */
+
+.hero-glow {
+  position: absolute;
+
+  width: 500px;
+  height: 500px;
+
+  left: var(--mouse-x);
+  top: var(--mouse-y);
+
+  transform: translate(-50%, -50%);
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(244, 223, 114, 0.12),
+      transparent 65%
+    );
+
+  pointer-events: none;
+
+  z-index: 1;
+
+  transition:
+    left 0.2s ease-out,
+    top 0.2s ease-out;
+}
+
+
+/* NOISE */
+
+.noise,
+.contact-noise {
+  position: absolute;
+
+  inset: 0;
+
+  pointer-events: none;
+
+  opacity: 0.1;
+
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+
+  mix-blend-mode: overlay;
+}
+
+
+/* =========================================================
+   TOPBAR
+========================================================= */
+
+.topbar {
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+
+  padding: 28px 42px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  z-index: 30;
+}
+
+.top-left {
+  font-family: "DM Mono", monospace;
+
+  font-size: 11px;
+  letter-spacing: 0.18em;
+}
+
+.topbar nav {
+  display: flex;
+  gap: 35px;
+}
+
+.topbar nav a {
+  position: relative;
+
+  font-family: "DM Mono", monospace;
+
+  font-size: 10px;
+  letter-spacing: 0.15em;
+}
+
+.topbar nav a::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  bottom: -7px;
+
+  width: 0;
+  height: 1px;
+
+  background: var(--yellow);
+
+  transition: width 0.3s ease;
+}
+
+.topbar nav a:hover::after {
+  width: 100%;
+}
+
+
+/* =========================================================
+   HERO COPY
+========================================================= */
+
+.hero-copy {
+  position: absolute;
+
+  left: 7vw;
+  top: 18vh;
+
+  width: min(48vw, 620px);
+
+  z-index: 20;
+}
+
+.archive-label {
+  font-family: "DM Mono", monospace;
+
+  font-size: 10px;
+  letter-spacing: 0.2em;
+
+  margin-bottom: 15px;
+}
+
+.hero h1 {
+  margin: 0;
+
+  color: var(--yellow);
+
+  font-family: "Archivo Black", sans-serif;
+
+  /*
+    Kept deliberately controlled so KEERTHANA
+    does not cover the pixel.
+  */
+
+  font-size: clamp(65px, 8vw, 120px);
+
+  line-height: 0.86;
+
+  letter-spacing: -0.065em;
+
+  position: relative;
+
+  z-index: 22;
+
+  white-space: nowrap;
+}
+
+.hero-tags {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  margin-top: 24px;
+
+  flex-wrap: wrap;
+}
+
+.hero-tags span {
+  border: 1px solid var(--yellow);
+
+  padding: 7px 11px;
+
+  font-family: "DM Mono", monospace;
+
+  font-size: 9px;
+
+  letter-spacing: 0.13em;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.hero-tags span:hover {
+  background: var(--yellow);
+
+  color: var(--red);
+
+  transform: translateY(-3px);
+}
+
+.target-symbol {
+  border: 0 !important;
+
+  font-size: 24px !important;
+
+  padding: 0 !important;
+}
+
+.hero-description {
+  margin-top: 35px;
+
+  font-size: 14px;
+
+  line-height: 1.65;
+
+  color: var(--white);
+
+  max-width: 300px;
+}
+
+.scroll-indicator {
+  margin-top: 42px;
+
+  background: transparent;
+
+  color: var(--yellow);
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 15px;
+
+  cursor: pointer;
+
+  font-family: "DM Mono", monospace;
+
+  font-size: 9px;
+
+  letter-spacing: 0.15em;
+
+  transition:
+    transform 0.3s ease;
+}
+
+.scroll-indicator:hover {
+  transform: translateX(8px);
+}
+
+.scroll-indicator strong {
+  font-size: 22px;
+
+  font-weight: 300;
+
+  animation:
+    scrollBounce 1.5s infinite;
+}
+
+@keyframes scrollBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(7px);
+  }
+}
+
+
+/* =========================================================
+   PIXEL CHARACTER
+========================================================= */
+
+.character-stage {
+  position: absolute;
+
+  width: 520px;
+  height: 520px;
+
+  left: 63%;
+  top: 51%;
+
+  transform: translate(-50%, -50%);
+
+  z-index: 12;
+}
+
+.character-stage::before {
+  content: "";
+
+  position: absolute;
+
+  width: 320px;
+  height: 320px;
+
+  left: 50%;
+  top: 50%;
+
+  transform: translate(-50%, -50%);
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(244, 223, 114, 0.12),
+      transparent 70%
+    );
+
+  filter: blur(10px);
+}
+
+.pixel-character {
+  position: absolute;
+
+  width: 290px;
+  max-width: none;
+
+  left: 50%;
+  top: 50%;
+
+  transform: translate(-50%, -50%);
+
+  image-rendering: pixelated;
+
+  filter:
+    drop-shadow(
+      15px 20px 0 rgba(0, 0, 0, 0.2)
+    )
+    drop-shadow(
+      0 0 30px rgba(244, 223, 114, 0.12)
+    );
+
+  will-change: transform;
+
+  transition:
+    filter 0.3s ease;
+}
+
+.character-stage:hover .pixel-character {
+  filter:
+    drop-shadow(
+      15px 20px 0 rgba(0, 0, 0, 0.2)
+    )
+    drop-shadow(
+      0 0 50px rgba(244, 223, 114, 0.25)
+    );
+}
+
+
+/* =========================================================
+   ORBIT
+========================================================= */
+
+.orbit-ring {
+  position: absolute;
+
+  width: 430px;
+  height: 430px;
+
+  left: 50%;
+  top: 50%;
+
+  transform: translate(-50%, -50%);
+
+  border:
+    1px solid
+    rgba(244, 223, 114, 0.55);
+
+  border-radius: 50%;
+
+  transition:
+    transform 0.15s linear;
+}
+
+.orbit-ring::before,
+.orbit-ring::after {
+  content: "";
+
+  position: absolute;
+
+  border:
+    1px solid
+    rgba(244, 223, 114, 0.25);
+
+  border-radius: 50%;
+}
+
+.orbit-ring::before {
+  inset: 28px;
+}
+
+.orbit-ring::after {
+  inset: 70px;
+}
+
+.orbit-dot {
+  position: absolute;
+
+  width: 9px;
+  height: 9px;
+
+  background: var(--yellow);
+
+  border-radius: 50%;
+
+  z-index: 6;
+
+  animation:
+    orbitPulse 2s infinite;
+}
+
+.dot-one {
+  top: 18px;
+  left: 50%;
+}
+
+.dot-two {
+  right: 25px;
+  top: 42%;
+
+  animation-delay: 0.5s;
+}
+
+.dot-three {
+  left: 28px;
+  bottom: 30%;
+
+  animation-delay: 1s;
+}
+
+@keyframes orbitPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+
+  50% {
+    transform: scale(1.5);
+    opacity: 1;
+  }
+}
+
+.drag-label {
+  position: absolute;
+
+  bottom: 15px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  font-family: "DM Mono", monospace;
+
+  font-size: 8px;
+
+  letter-spacing: 0.2em;
+
+  color: var(--yellow);
+
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   FIVE WORLD LABELS
+   IMPORTANT:
+   All five labels are now children of the
+   520px character-stage.
+
+   This means the positions are calculated from
+   exactly the same center as the pixel.
+========================================================= */
+
+.world-label {
+  position: absolute;
+
+  z-index: 25;
+
+  width: 130px;
+
+  background: transparent;
+
+  color: var(--yellow);
+
+  cursor: pointer;
+
+  text-align: left;
+
+  padding: 0;
+
+  transition:
+    transform 0.4s
+      cubic-bezier(0.2, 0.8, 0.2, 1),
+    color 0.3s ease;
+}
+
+.world-label:hover {
+  color: var(--white);
+}
+
+.world-label small,
+.world-label span {
+  display: block;
+
+  font-family: "DM Mono", monospace;
+
+  font-size: 8px;
+
+  letter-spacing: 0.18em;
+}
+
+.world-label strong {
+  display: block;
+
+  font-family: "Archivo Black", sans-serif;
+
+  font-size: 23px;
+
+  letter-spacing: -0.04em;
+
+  margin: 3px 0;
+}
+
+
+/*
+   Exact circular positions.
+
+   Center:
+   50% / 50%
+
+   Radius:
+   ~235px
+
+   Five points:
+   12 o'clock
+   2:24
+   5:12
+   7:48
+   9:36
+*/
+
+.world-orbit-1 {
+  left: 50%;
+  top: 1%;
+
+  transform:
+    translateX(-50%)
+    translateY(-50%);
+}
+
+.world-orbit-2 {
+  left: 100%;
+  top: 34%;
+
+  transform:
+    translateX(-15%)
+    translateY(-50%);
+}
+
+.world-orbit-3 {
+  left: 80%;
+  top: 93%;
+
+  transform:
+    translateX(-50%)
+    translateY(-50%);
+}
+
+.world-orbit-4 {
+  left: 20%;
+  top: 93%;
+
+  transform:
+    translateX(-50%)
+    translateY(-50%);
+}
+
+.world-orbit-5 {
+  left: 0%;
+  top: 34%;
+
+  transform:
+    translateX(-85%)
+    translateY(-50%);
+}
+
+
+/* hover without destroying the circular placement */
+
+.world-orbit-1:hover {
+  transform:
+    translateX(-50%)
+    translateY(-50%)
+    scale(1.12);
+}
+
+.world-orbit-2:hover {
+  transform:
+    translateX(-15%)
+    translateY(-50%)
+    scale(1.12);
+}
+
+.world-orbit-3:hover {
+  transform:
+    translateX(-50%)
+    translateY(-50%)
+    scale(1.12);
+}
+
+.world-orbit-4:hover {
+  transform:
+    translateX(-50%)
+    translateY(-50%)
+    scale(1.12);
+}
+
+.world-orbit-5:hover {
+  transform:
+    translateX(-85%)
+    translateY(-50%)
+    scale(1.12);
+}
+
+
+/* small connecting orbit lines */
+
+.world-label::before {
+  content: "";
+
+  position: absolute;
+
+  width: 22px;
+  height: 1px;
+
+  background: rgba(
+    244,
+    223,
+    114,
+    0.45
+  );
+
+  top: 50%;
+
+  opacity: 0;
+
+  transition:
+    opacity 0.3s ease,
+    width 0.3s ease;
+}
+
+.world-label:hover::before {
+  opacity: 1;
+  width: 38px;
+}
+
+.world-orbit-1::before {
+  left: 50%;
+  top: 125%;
+}
+
+.world-orbit-2::before {
+  right: 100%;
+}
+
+.world-orbit-3::before {
+  right: 100%;
+}
+
+.world-orbit-4::before {
+  left: 100%;
+}
+
+.world-orbit-5::before {
+  left: 100%;
+}
+
+
+/* open hint */
+
+.open-hint {
+  position: absolute;
+
+  right: 4%;
+  top: 53%;
+
+  color:
+    rgba(
+      244,
+      223,
+      114,
+      0.55
+    );
+
+  font-family: "DM Mono", monospace;
+
+  font-size: 8px;
+
+  line-height: 1.6;
+
+  letter-spacing: 0.15em;
+
+  text-align: right;
+
+  z-index: 20;
+}
+
+
+/* =========================================================
+   SLIDE 02 — INDEX
+========================================================= */
+
+.index-section {
+  min-height: 100vh;
+
+  padding: 120px 7vw;
+
+  background: var(--black);
+
+  color: var(--yellow);
+
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns: 30% 1fr;
+
+  gap: 60px;
+
+  overflow: hidden;
+}
+
+.index-section::before {
+  content: "";
+
+  position: absolute;
+
+  width: 600px;
+  height: 600px;
+
+  border:
+    1px solid
+    rgba(244, 223, 114, 0.12);
+
+  border-radius: 50%;
+
+  right: -220px;
+  top: -220px;
+}
+
+.index-intro {
+  position: relative;
+}
+
+.section-number {
+  font-family: "DM Mono", monospace;
+
+  font-size: 10px;
+
+  letter-spacing: 0.2em;
+}
+
+.index-intro h2 {
+  font-family: "Archivo Black", sans-serif;
+
+  font-size:
+    clamp(
+      50px,
+      6vw,
+      95px
+    );
+
+  line-height: 0.83;
+
+  letter-spacing: -0.06em;
+
+  margin: 30px 0;
+}
+
+.index-intro p {
+  position: relative;
+
+  z-index: 3;
+
+  font-family: "DM Mono", monospace;
+
+  font-size: 9px;
+
+  line-height: 1.7;
+
+  letter-spacing: 0.15em;
+}
+
+.red-ellipse {
+  position: absolute;
+
+  width: 220px;
+  height: 75px;
+
+  border:
+    2px solid
+    var(--red);
+
+  border-radius: 50%;
+
+  transform: rotate(-15deg);
+
+  left: -25px;
+  top: 175px;
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   WORLD CARDS
+========================================================= */
+
+.world-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, 1fr);
+
+  gap: 18px;
+}
+
+.world-card {
+  min-height: 240px;
+
+  position: relative;
+
+  overflow: hidden;
+
+  text-align: left;
+
+  cursor: pointer;
+
+  padding: 24px;
+
+  color: var(--black);
+
+  background: var(--yellow);
+
+  transition:
+    transform 0.5s
+      cubic-bezier(
+        0.2,
+        0.8,
+        0.2,
+        1
+      ),
+    box-shadow 0.5s ease;
+}
+
+.world-card:hover {
+  transform:
+    translateY(-9px)
+    rotate(-1deg);
+
+  box-shadow:
+    15px 18px 0
+    var(--red);
+}
+
+.card-3 {
+  background: var(--red);
+  color: var(--yellow);
+}
+
+.card-4 {
+  background: var(--cream);
+}
+
+.card-5 {
+  grid-column: span 2;
+
+  min-height: 180px;
+
+  background: var(--deep-red);
+
+  color: var(--yellow);
+}
+
+.card-number {
+  position: relative;
+
+  z-index: 3;
+
+  font-family: "DM Mono", monospace;
+
+  font-size: 10px;
+}
+
+.card-content {
+  position: absolute;
+
+  z-index: 3;
+
+  bottom: 24px;
+  left: 24px;
+}
+
+.card-content h3 {
+  margin: 0;
+
+  font-family:
+    "Archivo Black",
+    sans-serif;
+
+  font-size:
+    clamp(
+      35px,
+      4vw,
+      65px
+    );
+
+  line-height: 0.9;
+
+  letter-spacing: -0.05em;
+}
+
+.card-content span {
+  font-family: "DM Mono", monospace;
+
+  font-size: 9px;
+
+  letter-spacing: 0.12em;
+}
+
+.card-arrow {
+  position: absolute;
+
+  top: 20px;
+  right: 24px;
+
+  z-index: 5;
+
+  font-size: 28px;
+
+  transition:
+    transform 0.3s ease;
+}
+
+.world-card:hover .card-arrow {
+  transform:
+    translate(5px, -5px);
+}
+
+
+/* card shapes */
+
+.card-shape {
+  position: absolute;
+
+  z-index: 1;
+
+  opacity: 0.85;
+
+  transition:
+    transform 0.6s ease;
+}
+
+.world-card:hover .card-shape {
+  transform:
+    scale(1.12)
+    rotate(8deg);
+}
+
+.shape-1 {
+  width: 230px;
+  height: 230px;
+
+  border-radius: 50%;
+
+  background: var(--red);
+
+  right: -60px;
+  top: -60px;
+}
+
+.shape-2 {
+  width: 260px;
+  height: 160px;
+
+  border-radius: 50%;
+
+  background: var(--deep-red);
+
+  right: -70px;
+  bottom: -50px;
+
+  transform: rotate(-20deg);
+}
+
+.shape-3 {
+  width: 180px;
+  height: 180px;
+
+  border-radius: 50%;
+
+  background: var(--yellow);
+
+  right: -30px;
+  top: -30px;
+}
+
+.shape-4 {
+  width: 220px;
+  height: 220px;
+
+  border-radius: 40% 60% 60% 40%;
+
+  background: var(--red);
+
+  right: -50px;
+  bottom: -70px;
+
+  transform: rotate(30deg);
+}
+
+.shape-5 {
+  width: 300px;
+  height: 140px;
+
+  border-radius: 50%;
+
+  background: var(--red);
+
+  right: 10%;
+  top: -50px;
+
+  transform: rotate(-15deg);
+}
+
+.card-texture {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 2;
+
+  opacity: 0.12;
+
+  background-image:
+    radial-gradient(
+      rgba(0, 0, 0, 0.5) 1px,
+      transparent 1px
+    );
+
+  background-size: 9px 9px;
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   SLIDE 03 — ABOUT
+========================================================= */
+
+.about-section {
+  min-height: 100vh;
+
+  background: var(--cream);
+
+  color: var(--black);
+
+  display: grid;
+
+  grid-template-columns:
+    48% 52%;
+
+  position: relative;
+
+  overflow: hidden;
+}
+
+.about-visual {
+  position: relative;
+
+  min-height: 100vh;
+
+  overflow: hidden;
+
+  background: var(--red);
+
+  color: var(--yellow);
+}
+
+.about-grid {
+  position: absolute;
+
+  inset: 0;
+
+  opacity: 0.12;
+
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.4) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.4) 1px,
+      transparent 1px
+    );
+
+  background-size: 45px 45px;
+}
+
+.about-shape {
+  position: absolute;
+
+  border-radius: 50%;
+}
+
+.shape-large {
+  width: 520px;
+  height: 520px;
+
+  border:
+    1px solid
+    rgba(244, 223, 114, 0.35);
+
+  left: -160px;
+  top: 50%;
+
+  transform:
+    translateY(-50%);
+}
+
+.shape-small {
+  width: 240px;
+  height: 240px;
+
+  background: var(--yellow);
+
+  right: -100px;
+  top: 15%;
+}
+
+.about-pixel {
+  position: absolute;
+
+  width: 230px;
+
+  left: 50%;
+  top: 52%;
+
+  transform:
+    translate(-50%, -50%);
+
+  image-rendering: pixelated;
+
+  filter:
+    drop-shadow(
+      12px 16px 0
+      rgba(0, 0, 0, 0.25)
+    );
+
+  z-index: 5;
+}
+
+.vertical-title {
+  position: absolute;
+
+  left: 30px;
+  bottom: 35px;
+
+  writing-mode:
+    vertical-rl;
+
+  font-family:
+    "DM Mono",
+    monospace;
+
+  font-size: 9px;
+
+  letter-spacing: 0.2em;
+}
+
+.about-coordinate {
+  position: absolute;
+
+  right: 30px;
+  bottom: 35px;
+
+  font-family:
+    "DM Mono",
+    monospace;
+
+  font-size: 8px;
+
+  line-height: 1.6;
+
+  text-align: right;
+}
+
+.about-marker {
+  position: absolute;
+
+  top: 35px;
+  right: 35px;
+
+  width: 35px;
+  height: 35px;
+
+  border:
+    1px solid
+    var(--yellow);
+
+  border-radius: 50%;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  font-size: 20px;
+}
+
+.about-copy {
+  padding:
+    12vh 8vw;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  position: relative;
+}
+
+.small-line {
+  width: 60px;
+  height: 2px;
+
+  background: var(--red);
+
+  margin:
+    28px 0;
+}
+
+.about-copy h2 {
+  font-family:
+    "Archivo Black",
+    sans-serif;
+
+  font-size:
+    clamp(
+      48px,
+      5vw,
+      78px
+    );
+
+  line-height: 0.95;
+
+  letter-spacing: -0.06em;
+
+  margin: 0 0 35px;
+}
+
+.about-copy h2 em {
+  color: var(--red);
+
+  font-style: normal;
+}
+
+.about-copy p {
+  max-width: 520px;
+
+  font-size: 15px;
+
+  line-height: 1.7;
+
+  margin:
+    0 0 20px;
+}
+
+.about-notes {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  margin-top: 25px;
+}
+
+.about-notes span {
+  border:
+    1px solid
+    var(--black);
+
+  padding:
+    8px 12px;
+
+  font-family:
+    "DM Mono",
+    monospace;
+
+  font-size: 8px;
+
+  letter-spacing: 0.12em;
+}
+
+.about-button {
+  align-self: flex-start;
+
+  margin-top: 40px;
+
+  background:
+    var(--red);
+
+  color:
+    var(--yellow);
+
+  padding:
+    13px 20px;
+
+  font-family:
+    "DM Mono",
+    monospace;
+
+  font-size: 9px;
+
+  letter-spacing: 0.12em;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.3s ease;
+}
+
+.about-button:hover {
+  transform:
+    translateX(8px);
+}
+
+
+/* =========================================================
+   SLIDE 04 — CONTACT / YELLOW
+========================================================= */
+
+.contact-section {
+  min-height: 100vh;
+
+  position: relative;
+
+  overflow: hidden;
+
+  background:
+    var(--yellow);
+
+  color:
+    var(--red);
+
+  display: grid;
+
+  grid-template-columns:
+    1.5fr 0.7fr;
+
+  align-items: center;
+
+  padding:
+    10vh 7vw;
+}
+
+.contact-grid {
+  position: absolute;
+
+  inset: 0;
+
+  opacity: 0.12;
+
+  background-image:
+    linear-gradient(
+      rgba(169, 0, 8, 0.3) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(169, 0, 8, 0.3) 1px,
+      transparent 1px
+    );
+
+  background-size:
+    50px 50px;
+
+  pointer-events: none;
+}
+
+.contact-orbit {
+  position: absolute;
+
+  border:
+    1px solid
+    rgba(169, 0, 8, 0.22);
+
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+.orbit-a {
+  width: 600px;
+  height: 600px;
+
+  right: -180px;
+  top: -150px;
+}
+
+.orbit-b {
+  width: 320px;
+  height: 320px;
+
+  right: 10%;
+  bottom: -180px;
+}
+
+.contact-cross {
+  position: absolute;
+
+  font-family:
+    "DM Mono",
+    monospace;
+
+  font-size: 18px;
+
+  color:
+    var(--red);
+}
+
+.cross-one {
+  top: 15%;
+  left: 48%;
+}
+
+.cross-two {
+  bottom: 17%;
+  left: 7%;
+}
+
+.contact-meta {
+  position: absolute;
+
+  top: 35px;
+  right: 7vw;
+
+  font-family:
+    "DM Mono",
+    monospace;
+
+  font-size: 8px;
+
+  letter-spacing: 0.15em;
+
+  line-height: 1.7;
+
+  text-align: right;
+}
+
+
+/* =========================================================
+   CONTACT COPY
+========================================================= */
+
+.contact-copy {
+  position: relative;
+
+  z-index: 5;
+}
+
+.contact-kicker {
+  font-family:
+    "DM Mono",
+    monospace;
+
+  font-size: 10px;
+
+  letter-spacing:
+    0.2em;
+}
+
+.contact-copy h2 {
+  margin:
+    20px 0 30px;
+
+  font-family:
+    "Archivo Black",
+    sans-serif;
+
+  font-size:
+    clamp(
+      70px,
+      9vw,
+      150px
+    );
+
+  line-height:
+    0.82;
+
+  letter-spacing:
+    -0.075em;
+}
+
+.lets-make {
+  display: block;
+
+  color:
+    var(--red);
+
+  font-weight:
+    900;
+}
+
+.worth-seeing {
+  display: block;
+
+  color:
+    transparent;
+
+  -webkit-text-stroke:
+    2px var(--red);
+
+  position: relative;
+
+  /*
+    The fill is animated from left to right
+    based on scrollProgress.
+  */
+  background:
+    linear-gradient(
+      90deg,
+      var(--red)
+        calc(
+          var(--fill-progress) * 100%
+        ),
+      transparent
+        calc(
+          var(--fill-progress) * 100%
+        )
+    );
+
+  -webkit-background-clip:
+    text;
+
+  background-clip:
+    text;
+}
+
+.contact-copy p {
+  font-size: 15px;
+
+  line-height: 1.6;
+
+  color:
+    var(--deep-red);
+
+  margin-bottom: 30px;
+}
+
+.contact-cta {
+  font-family:
+    "DM Mono",
+    monospace;
+
+  font-size: 10px;
+
+  letter-spacing:
+    0.15em;
+
+  line-height: 1.7;
+
+  display: inline-block;
+
+  border-top:
+    1px solid
+    var(--red);
+
+  padding-top:
+    12px;
+
+  position: relative;
+}
+
+.contact-cta span {
+  font-size: 25px;
+
+  margin-left: 15px;
+}
+
+
+/* =========================================================
+   CONTACT LINKS
+========================================================= */
+
+.contact-links {
+  position: relative;
+
+  z-index: 5;
+
+  width: 100%;
+}
+
+.links-label {
+  font-family:
+    "DM Mono",
+    monospace;
+
+  font-size: 8px;
+
+  letter-spacing:
+    0.18em;
+
+  margin-bottom:
+    25px;
+}
+
+.contact-link {
+  display: grid;
+
+  grid-template-columns:
+    35px 1fr 30px;
+
+  align-items: center;
+
+  gap: 10px;
+
+  padding:
+    16px 0;
+
+  border-bottom:
+    1px solid
+    rgba(169, 0, 8, 0.45);
+
+  font-family:
+    "Archivo Black",
+    sans-serif;
+
+  font-size:
+    clamp(
+      18px,
+      2vw,
+      28px
+    );
+
+  color:
+    var(--red);
+
+  transition:
+    padding 0.3s ease,
+    background 0.3s ease;
+}
+
+.contact-link span {
+  font-family:
+    "DM Mono",
+    monospace;
+
+  font-size: 8px;
+}
+
+.contact-link b {
+  font-family:
+    "Space Grotesk",
+    sans-serif;
+
+  font-size: 20px;
+
+  text-align: right;
+}
+
+.contact-link:hover {
+  padding-left:
+    12px;
+
+  padding-right:
+    12px;
+
+  background:
+    rgba(255, 255, 255, 0.22);
+}
+
+
+/* =========================================================
+   CONTACT BOTTOM
+========================================================= */
+
+.contact-bottom {
+  position: absolute;
+
+  bottom: 30px;
+
+  left: 7vw;
+  right: 7vw;
+
+  display: flex;
+
+  justify-content:
+    space-between;
+
+  gap: 20px;
+
+  font-family:
+    "DM Mono",
+    monospace;
+
+  font-size: 8px;
+
+  letter-spacing:
+    0.15em;
+
+  z-index: 5;
+}
+
+
+/* =========================================================
+   WORLD OVERLAY
+========================================================= */
+
+.world-overlay {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 1000;
+
+  background:
+    var(--red);
+
+  color:
+    var(--yellow);
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+
+  animation:
+    overlayIn 0.45s ease both;
+}
+
+@keyframes overlayIn {
+  from {
+    opacity: 0;
+
+    transform:
+      scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      scale(1);
+  }
+}
+
+.world-overlay::before {
+  content: "";
+
+  position: absolute;
+
+  width: 80vw;
+  height: 80vw;
+
+  border:
+    1px solid
+    rgba(244, 223, 114, 0.2);
+
+  border-radius: 50%;
+}
+
+.close-world {
+  position: absolute;
+
+  top: 30px;
+  right: 40px;
+
+  width: 50px;
+  height: 50px;
+
+  border:
+    1px solid
+    var(--yellow);
+
+  border-radius: 50%;
+
+  background:
+    transparent;
+
+  color:
+    var(--yellow);
+
+  font-size: 30px;
+
+  cursor: pointer;
+
+  z-index: 5;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.close-world:hover {
+  background:
+    var(--yellow);
+
+  color:
+    var(--red);
+
+  transform:
+    rotate(90deg);
+}
+
+.overlay-number {
+  position: absolute;
+
+  left: 7vw;
+  top: 12vh;
+
+  font-family:
+    "Archivo Black",
+    sans-serif;
+
+  font-size:
+    20vw;
+
+  line-height: 0.8;
+
+  opacity: 0.1;
+}
+
+.overlay-content {
+  position: relative;
+
+  z-index: 4;
+
+  width:
+    min(
+      800px,
+      85vw
+    );
+}
+
+.overlay-content > span {
+  font-family:
+    "DM Mono",
+    monospace;
+
+  font-size: 10px;
+
+  letter-spacing:
+    0.2em;
+}
+
+.overlay-content h2 {
+  margin:
+    20px 0 0;
+
+  font-family:
+    "Archivo Black",
+    sans-serif;
+
+  font-size:
+    clamp(
+      80px,
+      13vw,
+      190px
+    );
+
+  line-height:
+    0.8;
+
+  letter-spacing:
+    -0.07em;
+}
+
+.overlay-content h3 {
+  font-family:
+    "DM Mono",
+    monospace;
+
+  font-size:
+    11px;
+
+  letter-spacing:
+    0.18em;
+
+  margin:
+    20px 0;
+}
+
+.overlay-content p {
+  max-width:
+    500px;
+
+  font-size:
+    15px;
+
+  line-height:
+    1.6;
+}
+
+.overlay-items {
+  margin-top:
+    35px;
+
+  border-top:
+    1px solid
+    rgba(
+      244,
+      223,
+      114,
+      0.4
+    );
+}
+
+.overlay-items > div {
+  display:
+    grid;
+
+  grid-template-columns:
+    45px 1fr 30px;
+
+  align-items:
+    center;
+
+  gap: 10px;
+
+  padding:
+    13px 0;
+
+  border-bottom:
+    1px solid
+    rgba(
+      244,
+      223,
+      114,
+      0.25
+    );
+
+  font-family:
+    "DM Mono",
+    monospace;
+
+  font-size:
+    10px;
+
+  letter-spacing:
+    0.1em;
+}
+
+.overlay-items > div > span {
+  opacity:
+    0.55;
+}
+
+.overlay-items b {
+  text-align:
+    right;
+
+  font-size:
+    18px;
+}
+
+.coming-soon {
+  margin-top:
+    30px;
+
+  display:
+    inline-block;
+
+  border:
+    1px solid
+    var(--yellow);
+
+  padding:
+    10px 14px;
+
+  font-family:
+    "DM Mono",
+    monospace;
+
+  font-size:
+    8px;
+
+  letter-spacing:
+    0.15em;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 900px) {
+
+  body {
+    cursor: auto;
+  }
+
+  .cursor-dot,
+  .cursor-ring,
+  .cursor-crosshair {
+    display: none;
+  }
+
+  .topbar {
+    padding:
+      22px;
+  }
+
+  .topbar nav {
+    gap:
+      15px;
+  }
+
+  .hero-copy {
+    left:
+      7vw;
+
+    top:
+      14vh;
+
+    width:
+      80vw;
+  }
+
+  .hero h1 {
+    font-size:
+      clamp(
+        55px,
+        13vw,
+        95px
+      );
+  }
+
+  .character-stage {
+    width:
+      420px;
+
+    height:
+      420px;
+
+    left:
+      58%;
+
+    top:
+      62%;
+  }
+
+  .orbit-ring {
+    width:
+      360px;
+
+    height:
+      360px;
+  }
+
+  .pixel-character {
+    width:
+      230px;
+  }
+
+  .world-label {
+    width:
+      110px;
+  }
+
+  .world-label strong {
+    font-size:
+      18px;
+  }
+
+  .world-orbit-1 {
+    top:
+      4%;
+  }
+
+  .world-orbit-2 {
+    left:
+      94%;
+  }
+
+  .world-orbit-3 {
+    top:
+      91%;
+  }
+
+  .world-orbit-4 {
+    top:
+      91%;
+  }
+
+  .world-orbit-5 {
+    left:
+      6%;
+  }
+
+  .open-hint {
+    display:
+      none;
+  }
+
+  .index-section {
+    grid-template-columns:
+      1fr;
+
+    padding:
+      90px 7vw;
+  }
+
+  .world-grid {
+    grid-template-columns:
+      1fr;
+  }
+
+  .card-5 {
+    grid-column:
+      auto;
+  }
+
+  .about-section {
+    grid-template-columns:
+      1fr;
+  }
+
+  .about-visual {
+    min-height:
+      65vh;
+  }
+
+  .about-copy {
+    padding:
+      80px 7vw;
+  }
+
+  .contact-section {
+    grid-template-columns:
+      1fr;
+
+    padding:
+      100px 7vw;
+  }
+
+  .contact-links {
+    margin-top:
+      60px;
+  }
+
+  .contact-copy h2 {
+    font-size:
+      clamp(
+        60px,
+        13vw,
+        110px
+      );
+  }
+
+  .contact-bottom {
+    display:
+      none;
+  }
+}
+
+
+@media (max-width: 600px) {
+
+  .topbar nav {
+    display:
+      none;
+  }
+
+  .hero-copy {
+    top:
+      15vh;
+  }
+
+  .hero-description {
+    font-size:
+      12px;
+  }
+
+  .character-stage {
+    width:
+      330px;
+
+    height:
+      330px;
+
+    left:
+      55%;
+
+    top:
+      68%;
+  }
+
+  .orbit-ring {
+    width:
+      300px;
+
+    height:
+      300px;
+  }
+
+  .pixel-character {
+    width:
+      185px;
+  }
+
+  .world-label {
+    width:
+      95px;
+  }
+
+  .world-label strong {
+    font-size:
+      15px;
+  }
+
+  .world-label small,
+  .world-label span {
+    font-size:
+      6px;
+  }
+
+  .world-orbit-1 {
+    top:
+      7%;
+  }
+
+  .world-orbit-2 {
+    left:
+      98%;
+
+    top:
+      34%;
+  }
+
+  .world-orbit-3 {
+    left:
+      78%;
+
+    top:
+      91%;
+  }
+
+  .world-orbit-4 {
+    left:
+      22%;
+
+    top:
+      91%;
+  }
+
+  .world-orbit-5 {
+    left:
+      2%;
+
+    top:
+      34%;
+  }
+
+  .index-intro h2 {
+    font-size:
+      55px;
+  }
+
+  .about-copy h2 {
+    font-size:
+      45px;
+  }
+
+  .contact-copy h2 {
+    font-size:
+      55px;
+  }
+
+  .contact-link {
+    font-size:
+      19px;
+  }
+
+  .scroll-sensor {
+    right:
+      9px;
+  }
+}

@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keerthana — Field Notes</title>
+<meta name="description" content="An interactive voxel portfolio — photography, trekking, creativity and strategy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#c9142b;
+  --red-deep:#8f0c1f;
+  --yellow:#f6e6a0;
+  --yellow-hot:#fff0a9;
+  --ink:#27040a;
+  --paper:#fff3bb;
+  --line:rgba(246,230,160,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--red);
+  color:var(--yellow);
+  font-family:"Space Grotesk",system-ui,sans-serif;
+  overflow-x:hidden;
+  cursor:crosshair;
+}
+body:before{
+  content:"";
+  position:fixed;inset:0;pointer-events:none;z-index:30;opacity:.09;
+  background-image:linear-gradient(rgba(255,255,255,.2) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.2) 1px,transparent 1px);
+  background-size:36px 36px;
+  mask-image:linear-gradient(to bottom,black,transparent 75%);
+}
+#cursor{
+  position:fixed;width:20px;height:20px;border:1px solid var(--yellow);
+  border-radius:50%;pointer-events:none;z-index:100;transform:translate(-50%,-50%);
+  mix-blend-mode:screen;transition:width .2s,height .2s;
+}
+#cursor-dot{
+  position:fixed;width:4px;height:4px;background:var(--yellow);border-radius:50%;
+  pointer-events:none;z-index:101;transform:translate(-50%,-50%);
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px 30px;border-bottom:1px solid var(--line);
+  backdrop-filter:blur(12px);
+}
+.logo{font-family:"Bowlby One SC";font-size:18px;letter-spacing:.02em}
+.navlinks{display:flex;gap:24px;font-family:"DM Mono";font-size:11px}
+.navlinks a{opacity:.75}.navlinks a:hover{opacity:1}
+.hero{min-height:100vh;position:relative;display:grid;place-items:center;padding:100px 24px 40px}
+.hero-title{
+  position:absolute;left:5vw;top:18vh;z-index:2;
+  font-family:"Bowlby One SC";font-size:clamp(50px,9vw,145px);
+  line-height:.78;max-width:6ch;letter-spacing:-.05em;
+  text-transform:uppercase;pointer-events:none;
+}
+.hero-title span{display:block;color:transparent;-webkit-text-stroke:1px var(--yellow)}
+.micro{
+  position:absolute;right:6vw;top:20vh;width:190px;font:11px/1.5 "DM Mono";
+  text-transform:uppercase;opacity:.75;z-index:2;
+}
+.stage{
+  position:relative;width:min(760px,72vw);height:min(760px,72vh);
+  min-height:560px;display:grid;place-items:center;perspective:1200px;
+}
+.stage:before{
+  content:"";position:absolute;width:70%;height:14%;bottom:7%;
+  background:rgba(39,4,10,.28);filter:blur(25px);border-radius:50%;
+  transform:rotateX(70deg);transition:.5s;
+}
+.stage.is-open:before{transform:rotateX(70deg) scale(1.15);opacity:.7}
+.character{
+  position:relative;width:300px;height:690px;
+  transform-style:preserve-3d;
+  transform:rotateX(var(--tilt,0deg)) rotateY(var(--yaw,0deg)) scale(var(--scale,1));
+  transition:transform .18s cubic-bezier(.2,.8,.2,1);
+  user-select:none;touch-action:none;cursor:grab;
+  filter:drop-shadow(0 22px 20px rgba(39,4,10,.25));
+}
+.character.dragging{cursor:grabbing;transition:none}
+.view{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+  opacity:0;transition:opacity .16s linear;pointer-events:none;
+}
+.view.active{opacity:1}
+.front-stack{position:absolute;inset:0;display:none}
+.front-stack.active{display:block}
+.front-body,.front-head{
+  position:absolute;left:50%;transform:translateX(-50%);
+  object-fit:contain;pointer-events:none;
+}
+.front-body{top:170px;width:250px;height:auto}
+.front-head{
+  top:0;width:255px;height:auto;z-index:4;
+  transform:translateX(-50%) translateY(0) rotate(0deg);
+  transform-origin:50% 88%;
+  transition:transform .7s cubic-bezier(.16,1,.3,1),filter .5s;
+  cursor:pointer;pointer-events:auto;
+}
+.stage.is-open .front-head{
+  transform:translateX(-50%) translateY(-30px) rotateX(-36deg) rotateZ(-3deg);
+  filter:drop-shadow(0 20px 14px rgba(39,4,10,.32));
+}
+.head-hit{
+  position:absolute;z-index:8;top:15px;left:50%;transform:translateX(-50%);
+  width:180px;height:190px;border-radius:50%;cursor:pointer;background:transparent;
+}
+.turn-hint{
+  position:absolute;bottom:20px;left:50%;transform:translateX(-50%);
+  font:11px "DM Mono";text-transform:uppercase;letter-spacing:.12em;opacity:.7;
+  white-space:nowrap;
+}
+.open-hint{
+  position:absolute;top:40%;right:-12%;font:11px "DM Mono";text-transform:uppercase;
+  writing-mode:vertical-rl;letter-spacing:.14em;opacity:.8;
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{50%{transform:translateX(6px);opacity:.4}}
+.mind{
+  position:absolute;z-index:7;top:7%;left:50%;width:560px;height:380px;
+  transform:translate(-50%,0) scale(.55);opacity:0;pointer-events:none;
+  transition:.55s cubic-bezier(.16,1,.3,1);
+}
+.stage.is-open .mind{opacity:1;transform:translate(-50%,-3%) scale(1)}
+.mind-core{
+  position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);
+  width:180px;height:150px;border-radius:48%;
+  border:2px dashed var(--yellow);
+  background:radial-gradient(circle at 50% 50%,rgba(246,230,160,.18),transparent 65%);
+  display:grid;place-items:center;text-align:center;
+  font-family:"Bowlby One SC";font-size:15px;line-height:.95;
+  box-shadow:0 0 60px rgba(246,230,160,.13);
+}
+.mind-card{
+  position:absolute;padding:12px 14px;border:1px solid var(--yellow);
+  background:var(--red);color:var(--yellow);font:12px "DM Mono";
+  text-transform:uppercase;min-width:120px;text-align:center;
+  box-shadow:8px 8px 0 rgba(39,4,10,.18);
+  transition:transform .3s,background .3s;
+}
+.mind-card:hover{background:var(--yellow);color:var(--red);transform:scale(1.06)!important}
+.c1{left:0;top:18%}.c2{right:0;top:18%}.c3{left:8%;bottom:4%}.c4{right:8%;bottom:4%}
+.c5{left:50%;bottom:-3%;transform:translateX(-50%)}
+.mind:after,.mind:before{
+  content:"";position:absolute;left:50%;top:42%;width:210px;height:1px;
+  background:var(--yellow);opacity:.35;transform-origin:left;
+}
+.mind:before{transform:rotate(25deg)}.mind:after{transform:rotate(155deg)}
+.section{min-height:90vh;padding:120px 7vw;border-top:1px solid var(--line)}
+.kicker{font:11px "DM Mono";letter-spacing:.16em;text-transform:uppercase;opacity:.7}
+h2{font-family:"Bowlby One SC";font-size:clamp(42px,7vw,100px);line-height:.85;margin:18px 0 50px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{
+  min-height:280px;border:1px solid var(--line);padding:28px;position:relative;
+  overflow:hidden;transition:.4s;display:flex;flex-direction:column;justify-content:space-between;
+}
+.card:hover{background:var(--yellow);color:var(--red);transform:translateY(-7px)}
+.card .num{font:12px "DM Mono";opacity:.7}
+.card h3{font-family:"Syne";font-size:38px;margin:0;letter-spacing:-.04em}
+.card p{max-width:42ch;font-size:14px;line-height:1.5}
+.card .arrow{font-size:28px;align-self:flex-end}
+footer{padding:40px 7vw 60px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font:11px "DM Mono"}
+@media(max-width:800px){
+  .nav{padding:18px}.navlinks{display:none}
+  .hero-title{left:6vw;top:13vh;font-size:58px}
+  .micro{display:none}
+  .stage{width:100vw;height:80vh;min-height:540px}
+  .character{width:260px;height:650px}
+  .mind{width:95vw;transform:translate(-50%,0) scale(.48)}
+  .stage.is-open .mind{transform:translate(-50%,-3%) scale(.8)}
+  .mind-card{min-width:105px;font-size:10px}
+  .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div id="cursor"></div><div id="cursor-dot"></div>
+
+<nav class="nav">
+  <div class="logo">KRS / 2026</div>
+  <div class="navlinks">
+    <a href="#world">WORLD</a>
+    <a href="#work">WORK</a>
+    <a href="#contact">CONTACT</a>
+  </div>
+</nav>
+
+<main>
+<section class="hero" id="world">
+  <div class="hero-title">THIS<br><span>IS</span><br>ME.</div>
+  <div class="micro">A small digital world built from curiosity, movement, images &amp; people.</div>
+
+  <div class="stage" id="stage">
+    <div class="mind" id="mind">
+      <div class="mind-core">INSIDE<br>MY HEAD</div>
+      <a class="mind-card c1" href="YOUR_PHOTOGRAPHY_URL">01 / PHOTOGRAPHY</a>
+      <a class="mind-card c2" href="YOUR_TREKKING_URL">02 / TREKKING</a>
+      <a class="mind-card c3" href="YOUR_CREATIVE_URL">03 / CREATIVE</a>
+      <a class="mind-card c4" href="YOUR_STRATEGY_URL">04 / STRATEGY</a>
+      <a class="mind-card c5" href="YOUR_OTHER_URL">05 / PEOPLE + MUSIC</a>
+    </div>
+
+    <div class="character" id="character" aria-label="Interactive voxel character">
+      <img class="view active" data-i="0" src="assets/view-0.png" alt="">
+      <img class="view" data-i="1" src="assets/view-1.png" alt="">
+      <img class="view" data-i="2" src="assets/view-2.png" alt="">
+      <img class="view" data-i="3" src="assets/view-3.png" alt="">
+      <img class="view" data-i="4" src="assets/view-4.png" alt="">
+
+      <div class="front-stack" id="frontStack">
+        <img class="front-body" src="assets/front-body.png" alt="">
+        <img class="front-head" src="assets/front-head.png" alt="">
+        <div class="head-hit" id="headHit" aria-label="Open my head"></div>
+      </div>
+    </div>
+
+    <div class="open-hint">CLICK MY FACE</div>
+    <div class="turn-hint">drag ↔ rotate · drag ↕ tilt · click face to open</div>
+  </div>
+</section>
+
+<section class="section" id="work">
+  <div class="kicker">THE THINGS THAT LIVE IN HERE</div>
+  <h2>MY<br>WORLD.</h2>
+  <div class="grid">
+    <a class="card" href="YOUR_PHOTOGRAPHY_URL">
+      <span class="num">01</span>
+      <div><h3>Photography</h3><p>Frames, stories, places and the people I notice along the way.</p></div>
+      <span class="arrow">↗</span>
+    </a>
+    <a class="card" href="YOUR_TREKKING_URL">
+      <span class="num">02</span>
+      <div><h3>Trekking</h3><p>Mountains, trails, expeditions and the obsession with going a little farther.</p></div>
+      <span class="arrow">↗</span>
+    </a>
+    <a class="card" href="YOUR_CREATIVE_URL">
+      <span class="num">03</span>
+      <div><h3>Creative</h3><p>Visual experiments, design, storytelling, editing and strange little ideas.</p></div>
+      <span class="arrow">↗</span>
+    </a>
+    <a class="card" href="YOUR_STRATEGY_URL">
+      <span class="num">04</span>
+      <div><h3>Strategy</h3><p>Marketing, people, systems and turning messy ideas into something usable.</p></div>
+      <span class="arrow">↗</span>
+    </a>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="kicker">OPEN TAB</div>
+  <h2>LET'S<br>MAKE<br>SOMETHING.</h2>
+  <p style="max-width:520px;font:15px/1.6 'DM Mono'">
+    Replace the links in the HTML with your actual portfolio destinations,
+    then publish this folder as a static website.
+  </p>
+</section>
+</main>
+
+<footer><span>KEERTHANA R. SINGH</span><span>BUILT FROM CURIOSITY</span></footer>
+
+<script>
+const stage = document.getElementById('stage');
+const character = document.getElementById('character');
+const views = [...document.querySelectorAll('.view')];
+const frontStack = document.getElementById('frontStack');
+const headHit = document.getElementById('headHit');
+const cursor = document.getElementById('cursor');
+const dot = document.getElementById('cursor-dot');
+
+let yaw = 0, tilt = 0, startX = 0, startY = 0, baseYaw = 0, baseTilt = 0, dragging = false;
+
+function render(){
+  // Five generated views act as a lightweight turntable.
+  let normalized = ((yaw % 360) + 360) % 360;
+  let frame = Math.round(normalized / 90) % 4;
+  // Keep the back view available around 180°.
+  if (normalized >= 135 && normalized < 225) frame = 4;
+  views.forEach((v,i)=>v.classList.toggle('active',i===frame));
+  // Use the dedicated front stack when facing forward.
+  const front = frame === 0 && normalized < 45 || frame === 0 && normalized > 315;
+  frontStack.classList.toggle('active', front);
+  views.forEach(v=>v.style.opacity = v.classList.contains('active') ? '1' : '0');
+  character.style.setProperty('--yaw', `${(yaw%30)/2}deg`);
+  character.style.setProperty('--tilt', `${tilt}deg`);
+}
+render();
+
+character.addEventListener('pointerdown', e=>{
+  dragging=true; character.classList.add('dragging');
+  startX=e.clientX; startY=e.clientY; baseYaw=yaw; baseTilt=tilt;
+  character.setPointerCapture(e.pointerId);
+});
+character.addEventListener('pointermove', e=>{
+  if(!dragging) return;
+  yaw = baseYaw + (e.clientX-startX)*0.7;
+  tilt = Math.max(-22, Math.min(22, baseTilt-(e.clientY-startY)*0.25));
+  render();
+});
+character.addEventListener('pointerup', ()=>{dragging=false;character.classList.remove('dragging')});
+character.addEventListener('pointercancel', ()=>{dragging=false;character.classList.remove('dragging')});
+
+headHit.addEventListener('click', e=>{
+  e.stopPropagation();
+  stage.classList.toggle('is-open');
+});
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape') stage.classList.remove('is-open');
+});
+
+// Make the opening experience feel like a hero object entering the page.
+window.addEventListener('load',()=>setTimeout(()=>character.style.setProperty('--scale','1'),250));
+
+let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my;
+addEventListener('mousemove',e=>{
+  mx=e.clientX; my=e.clientY;
+  cursor.style.left=mx+'px'; cursor.style.top=my+'px';
+});
+function loop(){
+  cx += (mx-cx)*.18; cy += (my-cy)*.18;
+  dot.style.left=cx+'px';dot.style.top=cy+'px';
+  requestAnimationFrame(loop);
+}
+loop();
+
+document.querySelectorAll('a').forEach(a=>{
+  a.addEventListener('mouseenter',()=>{cursor.style.width='42px';cursor.style.height='42px'});
+  a.addEventListener('mouseleave',()=>{cursor.style.width='20px';cursor.style.height='20px'});
+});
+</script>
+</body>
+</html>
